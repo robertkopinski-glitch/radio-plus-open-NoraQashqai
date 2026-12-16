@@ -57,6 +57,10 @@ enum RadioBackendProfile {
     static final String V7_APK_SHA256 =
             "6498fcbc187db80043b4a4eac305bee1d0b95af7634eaf89d8e5a564006e44e9";
     // September 2026 firmware appends methods after the compatible first 31.
+    // Junsun MQ001 2026.07.10; AutoRadio V.1.0.202606291000-mt8768-beta.
+    // APK inspected: all 31 base HCN transactions and callback match.
+    static final String V7_20260629_APK_SHA256 =
+            "f4c9ceae638ae5d7f13e29bd3424d3e7e8f016bc54bd4b5157df9db97668af6b";
     static final String V7_20260918_APK_SHA256 =
             "985143a87eb4ad7bcd0f8763c240a013ccba695a1c64e2cc09ff3a0cfa56870b";
     static final String MT8163_APK_SHA256 =
@@ -135,7 +139,8 @@ enum RadioBackendProfile {
         if (DUDU_SERVER_SHA256.equalsIgnoreCase(hash)) return DUDU_7862_261118;
         if (QF_SHA256.equalsIgnoreCase(hash)) return QF_EXT;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
-                || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
+                || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)
+                || V7_20260629_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
         if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
                 || MT8163_20240912_APK_SHA256.equalsIgnoreCase(hash)
                 || ATOTO_A5L_APK_SHA256.equalsIgnoreCase(hash)

@@ -5,6 +5,15 @@ import java.util.Locale;
 import static org.junit.Assert.*;
 
 public final class RadioBackendProfileTest {
+    @Test public void june2026JunsunV7MatchesOnlyReviewedStockApk() {
+        final String hash = "f4c9ceae638ae5d7f13e29bd3424d3e7e8f016bc54bd4b5157df9db97668af6b";
+        assertEquals(RadioBackendProfile.HCN_CURRENT_31, RadioBackendProfile.forApkSha256(hash));
+        assertEquals(RadioBackendProfile.HCN_CURRENT_31, RadioBackendProfile.forApkSha256(hash.toUpperCase(Locale.ROOT)));
+        assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256("0" + hash.substring(1)));
+        assertEquals("com.hcn.autoradio", RadioBackendProfile.HCN_CURRENT_31.stockPackage());
+        assertTrue(RadioBackendProfile.HCN_CURRENT_31.isEnabledForDeviceControl());
+    }
+
     @Test public void spdRequiresExactRadioAndBothSourceFrameworkDependencies() {
         RadioBackendProfile spd = RadioBackendProfile.SPD_V9_34;
         assertEquals(spd, RadioBackendProfile.forApkSha256(RadioBackendProfile.SPD_RADIO_SHA256));
